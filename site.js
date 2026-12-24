@@ -47,10 +47,19 @@ const pic=(w,s='')=>w.svg?w.svg():`<img src="img/${w.img}${s}.webp" alt="${w.alt
 const val=v=>v===T?`<span class="todo">${T}</span>`:v;
 
 // Artwork grid (home)
-const draw=c=>{$('grid').innerHTML=works.filter(w=>c==='all'||w.cat===c).map(w=>`<a class="card" href="#${w.id}"><div class="pic">${pic(w,'-s')}</div><h2>${w.t}</h2><p>${w.type}, ${w.year}</p>${w.at?`<p>${w.at}</p>`:''}</a>`).join('');
+const draw=c=>{$('grid').innerHTML=works.filter(w=>c==='all'||w.cat===c).map(w=>`<a class="card" href="#${w.id}"><div class="pic">${pic(w,'-s')}</div><h2>${w.t}</h2><p>${w.type}, <span class="yr">${w.year}</span></p>${w.at?`<p>${w.at}</p>`:''}</a>`).join('');
  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))};
 document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
 draw('all');
+
+// Logos on the home page. To add one: put the file in img/logos and add a line here.
+// [file, name, width in pixels, 'white' to turn a dark logo white]
+$('logos').innerHTML=[
+['serendipity.png','Serendipity Arts Festival',150,'white'],
+['blr-hubba.svg','BLR Hubba',230,'white'],
+['pcpa.png','Prestige Centre for Performing Arts',230,''],
+['bic.png','Bangalore International Centre',217,'white']
+].map(([f,n,w,c])=>`<li><img src="img/logos/${f}" alt="${n}" width="${w}" class="${c}"></li>`).join('');
 
 // Exhibitions
 $('shows').innerHTML=[
