@@ -52,15 +52,6 @@ const draw=c=>{$('grid').innerHTML=works.filter(w=>c==='all'||w.cat===c).map(w=>
 document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
 draw('all');
 
-// Logos on the home page. To add one: put the file in img/logos and add a line here.
-// [file, name, width in pixels, 'white' to turn a dark logo white]
-$('logos').innerHTML=[
-['serendipity.png','Serendipity Arts Festival',150,'white'],
-['blr-hubba.svg','BLR Hubba',230,'white'],
-['pcpa.png','Prestige Centre for Performing Arts',230,''],
-['bic.png','Bangalore International Centre',217,'white']
-].map(([f,n,w,c])=>`<li><img src="img/logos/${f}" alt="${n}" width="${w}" class="${c}"></li>`).join('');
-
 // Exhibitions
 $('shows').innerHTML=[
 ['where-in-goa','Serendipity Arts Festival','Children’s Programme, Goa','2026'],
