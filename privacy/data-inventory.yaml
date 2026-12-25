@@ -1,0 +1,49 @@
+# Personal data connected with this website. Nothing new ships without an entry here.
+# Role: Overnight Studios is the Data Fiduciary.
+# Age decision: the website is for adults who plan exhibitions and events, not for children.
+# This file is public. Do not put personal data in it.
+
+- id: enquiry_email
+  data: Name, email address, and what the person writes
+  subjects: [curators, organisers]
+  may_include_children: false
+  source: Emails people send us. The website itself collects nothing
+  purpose: Reply, and plan the work they ask about
+  legal_basis: s7a
+  notice_version: privacy-2026-12-25
+  storage: Studio email account
+  recipients:
+    - { name: Google (email), role: processor, country: may be outside India }
+  retention: One year after the last message, longer if we work together or the law requires it
+  erasure_method: Delete from the mailbox by hand on request
+  owner: Abhijith Giridhar
+
+- id: exhibition_photos
+  data: Photos in which a person can be recognised
+  subjects: [visitors]
+  may_include_children: Only with verified parent or guardian permission
+  source: Photos taken at exhibitions
+  purpose: Show our work on this website
+  legal_basis: consent
+  notice_version: photo-2026-12-25
+  storage: img folder of this repository
+  recipients:
+    - { name: GitHub (hosting), role: processor, country: may be outside India }
+  current_use: None. Faces have been cropped out or hidden
+  retention: Until consent is withdrawn
+  erasure_method: Remove the photo from the site and from the repository history
+  owner: Abhijith Giridhar
+
+- id: hosting_logs
+  data: IP address
+  subjects: [website visitors]
+  may_include_children: true
+  source: Opening the website
+  purpose: Security of the hosting service
+  legal_basis: Recorded by GitHub for its own security. We cannot see it
+  notice_version: privacy-2026-12-25
+  storage: GitHub
+  recipients:
+    - { name: GitHub (hosting), role: host, country: may be outside India }
+  retention: Set by GitHub
+  owner: Abhijith Giridhar
