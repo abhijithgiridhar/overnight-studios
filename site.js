@@ -17,12 +17,12 @@ const works=[
  lead:'Eighteen glowing dandelions that wake up when people walk underneath. The more people there are, the brighter it gets.',
  text:['We wanted to make hope something you could stand under. So we hung eighteen dandelions from the ceiling and taught each one to notice who is nearby. One person gets a soft, steady pulse. A crowd gets a field in full colour.','It was built by hand, from the first sketch to the last wire, then tuned in the room until it felt less like a machine and more like something alive.','The placard beside it ends with a question: what becomes possible when we recognize the impact of simply showing up?'],
  facts:[['Shown at',T],['Scale','18 dandelions, hung from a mesh ceiling'],['How it responds','Distance sensors notice people and drive the colour of the lights'],['Space and power needed',T],['Concept, design and build','Abhijith Giridhar']],
- shots:[['hope-2','The full field, seen from below'],['hope-3','Visitors gathering underneath'],['hope-4','The placard']]},
-{id:'living-traditions',t:'Living Traditions',type:'Walk-in photobooth',cat:'booth',year:'2025–26',at:'Thaala Utsav',img:'trad-1',alt:'Visitors queueing beside a deep red booth printed with a gold mandala',
+ shots:[['hope-2','The full field, seen from below'],['hope-3','The dandelions glowing white'],['hope-4','The placard']]},
+{id:'living-traditions',t:'Living Traditions',type:'Walk-in photobooth',cat:'booth',year:'2025–26',at:'Thaala Utsav',img:'trad-1',alt:'Inside a deep red booth with velvet curtains, a large screen and a soft light',
  lead:'A photobooth dressed as a ritual. Answer a few playful questions, find your dance form, and leave with a portrait of yourself in its mask.',
  text:['We wanted people to meet these dance forms the way you meet a new friend: by finding out you have something in common. The booth matches each visitor with The Spirit, The Duty, The Hero or The Guardian, and a mascot comes out to say hello.','Inside there is a large screen with a camera on top, soft light, and a printer that counts down while your portrait slides out. Two easels outside explain everything before you step in.','The best part was the queue. It formed by itself, and the people in it started explaining the game to each other.'],
  facts:[['Shown at','Thaala Utsav, “Find Your Dance” exhibit'],['What visitors take home','A printed portrait'],['What it includes','Booth, velvet curtains, screen, camera, lighting, printer and two easels'],['Space and power needed',T],['Design and build','Overnight Studios']],
- shots:[['trad-2','Inside the booth'],['trad-3','A visitor taking the quiz'],['trad-4','Meeting Somana Kunitha'],['trad-5','The printed keepsake'],['trad-6','Instructions outside the booth'],['trad-7','The queue that formed by itself']]},
+ shots:[['trad-2','The booth, printed with a gold mandala'],['trad-3','The screen, and the slot where portraits come out'],['trad-4','Meeting Somana Kunitha'],['trad-5','The printed keepsake, with the visitor’s face hidden'],['trad-6','Instructions outside the booth'],['trad-7','Outside the booth at Thaala Utsav']]},
 {id:'where-in-goa',t:'Where in Goa?',type:'Walk-in visual mystery',cat:'play',year:'2026',at:'Serendipity Arts Festival, Goa',img:'goa-1',ink:1,alt:'Line drawing of children, a palm tree and a magnifying glass around the words Where in Goa',
  lead:'A mystery you walk into. The walls, the floor and the drawings are all clues, and a case takes five to ten minutes to crack.',
  text:['Think of a hidden-picture book, except the whole room is the page. Pick a case, hunt for clues that connect across the space, and solve it.','A festival crowd will not wait for a scheduled session. So we wrote ourselves a brief: a child should be able to walk up, get the idea fast, finish something that matters in a few minutes, and leave. Then the room resets for the next detective.','Each case is set somewhere real. The Vanishing Bebinca happens in Fontainhas, Panjim. The Missing Songbook has a guitarist, a beach shack in Anjuna and a songbook that has wandered off.'],
@@ -70,7 +70,7 @@ ${w.shots.length?`<div class="shots${w.shots.length<3?' wide':''}">${w.shots.map
 <div class="pager"><a href="#${p.id}">← ${p.t}</a><a href="#${q.id}">${q.t} →</a></div></div>`};
 
 // Navigation: every page has its own link
-const names={artworks:'Interactive installations',exhibitions:'Exhibitions',curators:'For curators',about:'About',contact:'Contact'};
+const names={artworks:'Interactive installations',exhibitions:'Exhibitions',curators:'For curators',about:'About',contact:'Contact',privacy:'Privacy'};
 const go=first=>{const h=location.hash.slice(1),w=works.find(w=>w.id===h),v=w?'project':names[h]?h:'artworks';
  if(h==='main')return;
  if(w)project(w);
@@ -79,14 +79,9 @@ const go=first=>{const h=location.hash.slice(1),w=works.find(w=>w.id===h),v=w?'p
  document.title=(w?w.t:names[v])+' | Overnight Studios';
  if(first!==true){scrollTo(0,0);document.querySelector('.view.on h1')?.focus({preventScroll:true})}};
 addEventListener('hashchange',go);
-document.addEventListener('click',e=>{const a=e.target.closest('[data-work]');if(a)$('f-work').value=a.dataset.work});
-$('f-work').insertAdjacentHTML('beforeend',works.map(w=>`<option>${w.t}</option>`).join(''));
+// The site collects nothing: these buttons only open the visitor's own email app or copy our address.
+const mail='abhijith@gamesfored.com';
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a?.getAttribute('href')==='#contact')$('write').href='mailto:'+mail+'?subject='+encodeURIComponent('Installation enquiry'+(a.dataset.work?': '+a.dataset.work:''))});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail);$('copy').textContent='Copied'}catch{$('copy').textContent=mail}});
 go(true);
-
-// Enquiry: prepares an email, sends nothing itself
-$('enquiry').addEventListener('submit',e=>{e.preventDefault();const g=i=>$(i).value.trim();
- const body=[['Name',g('f-name')],['Organisation',g('f-org')],['Email',g('f-email')],['Interested in',g('f-work')],['Venue and dates',g('f-when')]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n')+'\n\n'+g('f-msg');
- $('msg').textContent=body;$('send').href='mailto:hello@overnight.studio?subject='+encodeURIComponent('Installation enquiry: '+(g('f-org')||g('f-name')))+'&body='+encodeURIComponent(body);
- $('ready').hidden=false;$('ready').focus()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text above to copy it'}});
 }

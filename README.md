@@ -22,7 +22,7 @@ To change several files together, make the first edit as above, then switch to y
 | Projects: text, facts, photos, captions | `site.js`, the `works` list at the top |
 | Exhibitions list | `site.js`, under `// Exhibitions` |
 | Logos on the home page | `index.html`, search for "To add a logo" |
-| For curators, About and Contact pages | `index.html` |
+| For curators, About, Contact and Privacy pages | `index.html` |
 | Colours, sizes and spacing | `style.css` |
 | Photos | the `img` folder |
 
@@ -39,4 +39,12 @@ On your branch, click **Code**, then **Download ZIP**. Unzip it and open `index.
 - Use `.webp` or `.jpg`, about 1800 pixels on the longest side. A project's main photo also needs a smaller copy, about 1000 pixels, with `-s` at the end of its name (`hope-1.webp` and `hope-1-s.webp`).
 - **Everyone recognisable must have agreed to be on the website.** For anyone under 18, a parent or guardian must agree first. If you are not sure, choose a photo without faces.
 - This repository is public, and a photo stays in its history even after it is deleted. Check before you upload, not after.
+- Keep the signed permission privately, never in this repository.
+- If someone asks for their photo to come down, tell Abhijith the same day.
 - Never add phone numbers, private email addresses, contracts, budgets or passwords.
+
+## Privacy
+
+The site follows our DPDP standard (India's Digital Personal Data Protection Act). It has no cookies, tracking, forms or outside fonts, so keep it that way unless Abhijith agrees first.
+
+Before adding anything that collects or shares information about people, such as a form, map, video embed, analytics or newsletter sign-up, add it to `privacy/data-inventory.yaml` and update the Privacy page in the same change.
