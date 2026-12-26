@@ -20,7 +20,7 @@ To change several files together, make the first edit as above, then switch to y
 | To change | Open |
 |---|---|
 | Projects: text, facts, photos, captions | `site.js`, the `works` list at the top |
-| Exhibitions list | `site.js`, under `// Exhibitions` |
+| Upcoming and past exhibitions on the home page | `site.js`, the `shows` list. Add `until` with the last day to announce one |
 | Logos on the home page | `index.html`, search for "To add a logo" |
 | For curators, About, Contact and Privacy pages | `index.html` |
 | Colours, sizes and spacing | `style.css` |
