@@ -52,13 +52,20 @@ const draw=c=>{$('grid').innerHTML=works.filter(w=>c==='all'||w.cat===c).map(w=>
 document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.c)});
 draw('all');
 
-// Exhibitions
-$('shows').innerHTML=[
-['where-in-goa','Serendipity Arts Festival','Children’s Programme, Goa','2026'],
-['attada-angala','BLR Hubba','Makkala Hubba, Freedom Park, Bengaluru','January 2026'],
-['playbook-orchestra','Playbook 2026','','2026'],
-['living-traditions','Thaala Utsav','“Find Your Dance” exhibit','2025–26']
-].map(([id,v,p,d])=>{const w=works.find(w=>w.id===id);return `<a class="show" href="#${id}"><div class="pic">${pic(w,'-s')}</div><div><h2>${v}</h2><p>${w.t}</p>${p?`<p>${p}</p>`:''}</div><p class="when">${d}</p></a>`}).join('');
+// Exhibitions, shown on the home page. Newest first.
+// To announce one, copy a line and add until:'YYYY-MM-DD', its last day. It appears under "Upcoming exhibitions"
+// and moves to "Where we have shown our work" by itself after that day. Only add dates the organiser has confirmed.
+const shows=[
+{id:'where-in-goa',venue:'Serendipity Arts Festival',place:'Children’s Programme, Goa',when:'2026'},
+{id:'attada-angala',venue:'BLR Hubba',place:'Makkala Hubba, Freedom Park, Bengaluru',when:'January 2026'},
+{id:'playbook-orchestra',venue:'Playbook 2026',place:'',when:'2026'},
+{id:'living-traditions',venue:'Thaala Utsav',place:'“Find Your Dance” exhibit',when:'2025–26'}];
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); // YYYY-MM-DD in India
+const soon=s=>!!s.until&&s.until>=today;
+const rows=l=>l.map(s=>`<a class="show" href="#${s.id}"><div><h3>${s.venue}</h3>${s.place?`<p>${s.place}</p>`:''}</div><p class="what">${works.find(w=>w.id===s.id).t}</p><p class="when">${s.when}</p></a>`).join('');
+const next=shows.filter(soon).sort((a,b)=>a.until<b.until?-1:1);
+$('next').innerHTML=rows(next);$('upcoming').hidden=!next.length;
+$('past').innerHTML=rows(shows.filter(s=>!soon(s)));
 
 // Project pages
 const project=w=>{const i=works.indexOf(w),n=works.length,p=works[(i+n-1)%n],q=works[(i+1)%n];
@@ -70,14 +77,15 @@ ${w.shots.length?`<div class="shots${w.shots.length<3?' wide':''}">${w.shots.map
 <div class="pager"><a href="#${p.id}">← ${p.t}</a><a href="#${q.id}">${q.t} →</a></div></div>`};
 
 // Navigation: every page has its own link
-const names={artworks:'Interactive installations',exhibitions:'Exhibitions',curators:'For curators',about:'About',contact:'Contact',privacy:'Privacy'};
+const names={artworks:'Interactive installations',curators:'For curators',about:'About',contact:'Contact',privacy:'Privacy'};
 const go=first=>{const h=location.hash.slice(1),w=works.find(w=>w.id===h),v=w?'project':names[h]?h:'artworks';
  if(h==='main')return;
  if(w)project(w);
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v||e.id===v));
  document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+(w?'artworks':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.title=(w?w.t:names[v])+' | Overnight Studios';
- if(first!==true){scrollTo(0,0);document.querySelector('.view.on h1')?.focus({preventScroll:true})}};
+ if(first!==true){scrollTo(0,0);document.querySelector('.view.on h1')?.focus({preventScroll:true})}
+ if(h==='exhibitions')$(h).scrollIntoView()}; // older links to the Exhibitions page still work
 addEventListener('hashchange',go);
 // The site collects nothing: these buttons only open the visitor's own email app or copy our address.
 const mail='abhijith@gamesfored.com';
